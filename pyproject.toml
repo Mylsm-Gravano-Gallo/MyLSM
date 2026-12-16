@@ -25,8 +25,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Mylsm-Gravano-Gallo/MYLSM"
-Repository = "https://github.com/Mylsm-Gravano-Gallo/MYLSM"
+Homepage = "https://github.com/Mylsm-Gravano-Gallo/MyLSM"
+Repository = "https://github.com/Mylsm-Gravano-Gallo/MyLSM"
 # Documentation = "https://lsm-spacy.readthedocs.io"  # if documentation is later built with Sphinx
 
 [project.optional-dependencies]
