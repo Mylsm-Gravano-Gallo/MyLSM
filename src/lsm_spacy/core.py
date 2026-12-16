@@ -130,7 +130,7 @@ def calculate_lsm(conversation: list[str], lang: str = "es", min_words: int = 20
 
     Returns None (not a float) when the LSM value is undefined: if there
     are fewer than 2 speakers, or if either of the two main speakers has
-    no words counted.
+    fewer than min_words words.
     """
     speaker_data = defaultdict(lambda: defaultdict(int))
     speaker_word_count = defaultdict(int)
@@ -154,8 +154,8 @@ def calculate_lsm(conversation: list[str], lang: str = "es", min_words: int = 20
 
     p1, p2 = speaker_ids[0], speaker_ids[1]
 
-    # If either speaker has no words counted, the percentages would be
-    # 0/0 (undefined).
+    # With fewer than min_words words, the percentages are too unreliable
+    # (and with none, they would be 0/0).
     if (speaker_word_count[p1] < min_words or
         speaker_word_count[p2] < min_words):
         return None
