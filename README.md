@@ -1,9 +1,10 @@
 # MyLSM
 
 Computation of **Language Style Matching (LSM)** over dialogue
-transcripts, using [spaCy](https://spacy.io/) for morphosyntactic
-analysis. The Python package is called `lsm_spacy` (that's what you
-import in code), and the project/repository is called **MyLSM**.
+transcripts, using [Stanza](https://stanfordnlp.github.io/stanza/) for
+morphosyntactic analysis. The Python package is called `lsm_spacy`
+(that's what you import in code; the name dates from when it used
+spaCy), and the project/repository is called **MyLSM**.
 
 LSM measures how much two people in a conversation match each other's use
 of function words (pronouns, articles, prepositions, negations, adverbs,
@@ -29,20 +30,21 @@ supported installation process:
 ```bash
 git clone https://github.com/Mylsm-Gravano-Gallo/MyLSM
 cd MyLSM
+# Optional, but much lighter if you have no GPU: PyTorch for CPU only
+pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
 pip install -e ".[dev]"
-python -m spacy download es_core_news_md
-python -m spacy download en_core_web_md
-# Download these models if you use German or Portuguese:
-python -m spacy download de_core_news_md
-python -m spacy download pt_core_news_md
 pytest
 ```
 
-The spaCy language model does **not** ship with the package (it's too
-heavy), which is why it has to be downloaded separately with
-`python -m spacy download ...`. If you skip this step, `lsm-spacy` will
-raise an error explaining exactly which command to run. The final
-`pytest` run runs the test suite to confirm the install went well.
+The Stanza models do **not** ship with the package (they're too heavy).
+They are downloaded automatically the first time each language is used,
+to `~/stanza_resources`, or to the folder in the `STANZA_RESOURCES_DIR`
+environment variable. The final `pytest` run runs the test suite (and
+downloads the Spanish and English models) to confirm the install went
+well.
+
+PyTorch must be older than 2.16: with 2.16, Stanza can't load its
+English tokenizer model.
 
 ## Quick usage (command line)
 
@@ -195,7 +197,7 @@ same for every language:
 
 | Category  | Rule |
 | --------- | ---- |
-| `negate`  | `Polarity=Neg` or `PronType=Neg`, or the parser's negation dependency (`neg` in English, `ng` in German). Checked first. |
+| `negate`  | `Polarity=Neg` or `PronType=Neg`. Checked first. |
 | `ppron`   | `PRON` or `DET` with `PronType=Prs` (possessives included), except 3rd-person neuter ones (*it*, German *es*) |
 | `ipron`   | any other `PRON`, and demonstrative `DET` (`PronType=Dem`) |
 | `article` | `DET` with `PronType=Art` |
@@ -204,14 +206,22 @@ same for every language:
 | `auxverb` | `AUX` |
 | `conj`    | `CCONJ` or `SCONJ` |
 
-Words are all tokens except punctuation and whitespace. The categories
+Words are the UD syntactic words except punctuation: a contraction such
+as Spanish *del* (*de* + *el*) counts as two, one preposition and one
+article. Each turn is analyzed on its own. The categories
 follow LIWC's function-word categories, but the definitions are
 grammatical rather than LIWC's word lists, so the percentages are not
 identical to LIWC's.
 
-Adding a new language only takes a spaCy model that produces UD tags and
-features: add it to `MODELS` in `src/lsm_spacy/core.py` (marked with
-`[ADD A NEW LANGUAGE HERE]`) and download the model.
+Adding a new language only takes a Stanza model that produces UD tags
+and features (Stanza has POS models for over 100 languages): add it to
+`MODELS` in `src/lsm_spacy/core.py` (marked with
+`[ADD A NEW LANGUAGE HERE]`).
+
+How well the rules work depends on how each UD treebank annotates its
+words. For instance, negative indefinites are `PronType=Neg` in Spanish
+(*nadie*) but `PronType=Ind` in Portuguese (*ninguém*) and German
+(*niemand*), so only the Spanish one counts as a negation.
 
 ## License
 

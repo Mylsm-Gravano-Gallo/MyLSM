@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "lsm-spacy"
 version = "0.1.0"
-description = "Computation of Language Style Matching (LSM) over dialogue transcripts, using spaCy."
+description = "Computation of Language Style Matching (LSM) over dialogue transcripts, using Stanza."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
@@ -14,7 +14,9 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = [
-    "spacy>=3.7,<4.0",
+    "stanza>=1.10,<2.0",
+    # With torch 2.16, Stanza can't load its English tokenizer model.
+    "torch<2.16",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
