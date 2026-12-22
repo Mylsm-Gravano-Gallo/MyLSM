@@ -1,7 +1,7 @@
 """
-Command-line interface for lsm_spacy.
+Command-line interface for mylsm.
 
-Installed as the `lsm-spacy` command (see [project.scripts] in
+Installed as the `mylsm` command (see [project.scripts] in
 pyproject.toml). Doesn't change the logic in core.py: it just reads a
 file, passes it to calculate_lsm as-is, and prints the result.
 """
@@ -15,7 +15,7 @@ from .io_utils import read_dialogue
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="lsm-spacy",
+        prog="mylsm",
         description="Computes the LSM (Language Style Matching) of a dialogue in a .txt file.",
     )
     parser.add_argument(

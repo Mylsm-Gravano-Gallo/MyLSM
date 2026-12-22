@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "lsm-spacy"
+name = "mylsm"
 version = "0.1.0"
 description = "Computation of Language Style Matching (LSM) over dialogue transcripts, using Stanza."
 readme = "README.md"
@@ -29,7 +29,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/Mylsm-Gravano-Gallo/MyLSM"
 Repository = "https://github.com/Mylsm-Gravano-Gallo/MyLSM"
-# Documentation = "https://lsm-spacy.readthedocs.io"  # if documentation is later built with Sphinx
+# Documentation = "https://mylsm.readthedocs.io"  # if documentation is later built with Sphinx
 
 [project.optional-dependencies]
 dev = [
@@ -39,8 +39,8 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/lsm_spacy"]
+packages = ["src/mylsm"]
 
 
 [project.scripts]
-lsm-spacy = "lsm_spacy.cli:main"
+mylsm = "mylsm.cli:main"

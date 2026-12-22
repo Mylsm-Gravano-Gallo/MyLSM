@@ -1,5 +1,5 @@
 """
-lsm_spacy: computation of Language Style Matching (LSM) over dialogue
+mylsm: computation of Language Style Matching (LSM) over dialogue
 transcripts, using Stanza for morphosyntactic analysis.
 """
 

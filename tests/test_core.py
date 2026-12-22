@@ -1,6 +1,6 @@
 import pytest
 
-from lsm_spacy import calculate_lsm
+from mylsm import calculate_lsm
 
 
 def test_lsm_basic_spanish():

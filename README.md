@@ -2,9 +2,9 @@
 
 Computation of **Language Style Matching (LSM)** over dialogue
 transcripts, using [Stanza](https://stanfordnlp.github.io/stanza/) for
-morphosyntactic analysis. The Python package is called `lsm_spacy`
-(that's what you import in code; the name dates from when it used
-spaCy), and the project/repository is called **MyLSM**.
+morphosyntactic analysis. The Python package is called `mylsm`
+(that's what you import in code), and the project/repository is called
+**MyLSM**.
 
 LSM measures how much two people in a conversation match each other's use
 of function words (pronouns, articles, prepositions, negations, adverbs,
@@ -48,11 +48,11 @@ English tokenizer model.
 
 ## Quick usage (command line)
 
-Installing the package also installs the `lsm-spacy` command, which
+Installing the package also installs the `mylsm` command, which
 computes LSM directly over a `.txt` file:
 
 ```bash
-lsm-spacy my_dialogue.txt
+mylsm my_dialogue.txt
 ```
 
 Heads up: by default a minimum of 20 words per speaker is required
@@ -71,13 +71,13 @@ Examples:
 
 ```bash
 # dialogue in English
-lsm-spacy my_dialogue.txt --lang en
+mylsm my_dialogue.txt --lang en
 
 # lower the required minimum words per speaker to 5
-lsm-spacy my_dialogue.txt --min-words 5
+mylsm my_dialogue.txt --min-words 5
 
 # combining both options
-lsm-spacy my_dialogue.txt --lang en --min-words 5
+mylsm my_dialogue.txt --lang en --min-words 5
 ```
 
 Expected output:
@@ -95,7 +95,7 @@ LSM: None (undefined -- see min_words=20 / number of speakers)
 ## Usage from Python
 
 ```python
-from lsm_spacy import calculate_lsm
+from mylsm import calculate_lsm
 
 dialogue = [
     "A: Creo que no vamos a poder ir hoy porque está complicado.",
@@ -117,7 +117,7 @@ If your dialogue is in a `.txt` file (one turn per line, same
 that `calculate_lsm` expects:
 
 ```python
-from lsm_spacy import calculate_lsm, read_dialogue
+from mylsm import calculate_lsm, read_dialogue
 
 dialogue = read_dialogue("my_dialogue.txt")
 score = calculate_lsm(dialogue, lang="es")
@@ -135,7 +135,7 @@ To change it, pass it as a keyword argument to `calculate_lsm` (no need
 to touch `core.py`):
 
 ```python
-from lsm_spacy import calculate_lsm
+from mylsm import calculate_lsm
 
 # require at least 5 words per speaker instead of 20
 score = calculate_lsm(dialogue, lang="es", min_words=5)
@@ -145,7 +145,7 @@ From the command line it's the `--min-words` flag (see
 [above](#quick-usage-command-line)):
 
 ```bash
-lsm-spacy my_dialogue.txt --min-words 5
+mylsm my_dialogue.txt --min-words 5
 ```
 
 Lowering `min_words` allows computing LSM over short dialogues, but the
@@ -185,7 +185,7 @@ saving results to a CSV or DataFrame, filter with something like
 ## Supported languages
 
 ```python
-from lsm_spacy import supported_languages
+from mylsm import supported_languages
 print(supported_languages())  # ['es', 'en', 'de', 'pt']
 ```
 
@@ -215,7 +215,7 @@ identical to LIWC's.
 
 Adding a new language only takes a Stanza model that produces UD tags
 and features (Stanza has POS models for over 100 languages): add it to
-`MODELS` in `src/lsm_spacy/core.py` (marked with
+`MODELS` in `src/mylsm/core.py` (marked with
 `[ADD A NEW LANGUAGE HERE]`).
 
 How well the rules work depends on how each UD treebank annotates its
