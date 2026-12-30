@@ -2,9 +2,7 @@
 
 Computation of **Language Style Matching (LSM)** over dialogue
 transcripts, using [Stanza](https://stanfordnlp.github.io/stanza/) for
-morphosyntactic analysis. The Python package is called `mylsm`
-(that's what you import in code), and the project/repository is called
-**MyLSM**.
+morphosyntactic analysis.
 
 LSM measures how much two people in a conversation match each other's use
 of function words (pronouns, articles, prepositions, negations, adverbs,
@@ -171,7 +169,7 @@ A: Bueno, lo intentamos mañana entonces.
 ## When it returns `None`
 
 `calculate_lsm` returns `None` (not `0.0`) when the LSM value is
-**undefined**, not when it's simply low:
+**undefined**:
 
 - if the conversation has fewer than 2 distinct speakers, or
 - if either of the two main speakers doesn't reach `min_words` counted
