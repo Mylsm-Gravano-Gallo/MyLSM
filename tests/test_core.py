@@ -12,6 +12,21 @@ def test_lsm_basic_spanish():
     assert result is not None
     assert 0.0 <= result <= 1.0001  # the score usually falls in [0,1], with numeric margin
 
+def test_lsm_spanish_simple_example_1():
+    dialogue = [
+	"A: la casa. la casa. la casa. la casa. la casa. la casa. la casa. la casa. la casa. la casa. la casa.",
+	"B: la hermosa casa. la hermosa casa. la hermosa casa. la hermosa casa. la hermosa casa. la hermosa casa. la hermosa casa.",
+    ]
+    result = calculate_lsm(dialogue, lang="es")
+    assert result == pytest.approx(0.975, 0.0001)	# the expected result was calculated manually
+
+def test_lsm_spanish_simple_example_2():
+    dialogue = [
+	"A: no me gusta la casa. no me gusta la casa. no me gusta la casa. no me gusta la casa. no me gusta la casa.",
+	"B: me gusta tu casa. me gusta tu casa. me gusta tu casa. me gusta tu casa. me gusta tu casa. me gusta tu casa.",
+    ]
+    result = calculate_lsm(dialogue, lang="es")
+    assert result == pytest.approx(0.696375, 0.0001)    # the expected result was calculated manually
 
 def test_lsm_basic_english():
     dialogue = [
