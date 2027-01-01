@@ -22,7 +22,6 @@ def test_lsm_basic_english():
     assert result is not None
     assert 0.0 <= result <= 1.0001
 
-
 def test_fewer_than_two_speakers_returns_none():
     dialogue = [
         "A: Hola, ¿cómo estás?",
@@ -62,3 +61,12 @@ def test_lines_without_separator_are_ignored():
     ]
     result = calculate_lsm(dialogue, lang="es", min_words=1)
     assert result is not None
+    
+def test_min_words_too_high_returns_none():
+    dialogue = [
+        "A: Creo que no vamos a poder ir hoy porque está complicado.",
+        "B: Sí, creo que no vamos a poder ir hoy, está bastante complicado.",
+    ]
+    result = calculate_lsm(dialogue, lang="es", min_words=1000)
+    assert result is None
+
